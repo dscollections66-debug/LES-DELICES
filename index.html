@@ -478,6 +478,23 @@ html.lite .cv{filter:none!important}
   .f-buy{flex-direction:column;align-items:stretch}
   .f-add{justify-self:stretch;padding:.7rem .9rem;font-size:.88rem;text-align:center}
 }
+
+/* ---------- bouteilles des jus : présentation studio ---------- */
+.f-bottle::before{inset:-12% -55% 2%;background:radial-gradient(ellipse 55% 50% at 50% 48%,var(--glow),transparent 72%);opacity:.22;filter:blur(34px)}
+.flavour.dark .f-bottle::before{opacity:.42}
+.f-bottle::after{content:"";position:absolute;left:4%;right:2%;bottom:-12px;height:30px;background:radial-gradient(closest-side,rgba(20,8,4,.4),rgba(20,8,4,.12) 60%,transparent);filter:blur(3px);z-index:-1;opacity:0;transform:scaleX(.55);transition:opacity .9s ease .45s,transform 1.1s var(--ease) .35s}
+.flavour.dark .f-bottle::after{background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.2) 60%,transparent)}
+.f-tilt,.f-small{transform:translateY(46px)!important;opacity:0;transition:transform 1.15s var(--ease),opacity .8s ease}
+.f-small{transition-delay:.12s}
+.flavour.in .f-tilt,.flavour.in .f-small{transform:none!important;opacity:1}
+.flavour.in .f-bottle::after{opacity:1;transform:none}
+.f-tilt .bt,.f-small .bt{animation:none!important;filter:drop-shadow(0 3px 3px rgba(0,0,0,.16))!important}
+.shine{opacity:0}
+.flavour.in .f-tilt .shine{opacity:1;animation:shine 6.5s ease-in-out 1.4s infinite}
+.flavour.in .f-small .shine{opacity:1;animation:shine 6.5s ease-in-out 1.75s infinite}
+@keyframes shine{0%{translate:0 0}22%,100%{translate:420px 0}}
+html.lite .shine{display:none}
+@media (prefers-reduced-motion:reduce){.shine{display:none}.f-tilt,.f-small,.f-bottle::after{transition:none}}
 </style>
 </head>
 <body>
@@ -767,8 +784,8 @@ function bottleSVG(id,small){
   if(small){
     const B="M72 58 L72 76 C72 92 30 98 26 136 L26 372 C26 390 36 398 56 398 L144 398 C164 398 174 390 174 372 L174 136 C170 98 128 92 128 76 L128 58 Z";
     let g="";if(grains)for(let i=0;i<30;i++){const x=34+r()*132,y=120+r()*270;g+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="1.6" ry="2.4" fill="${grains}" opacity=".7"/>`}
-    return `<svg aria-hidden="true" focusable="false" class="bt small" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${u}c"><path d="${B}"/></clipPath><linearGradient id="${u}l" x2="0" y2="1"><stop offset="0" stop-color="${l1}"/><stop offset="1" stop-color="${l2}"/></linearGradient><linearGradient id="${u}s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".12" stop-color="#000" stop-opacity=".06"/><stop offset=".28" stop-color="#fff" stop-opacity=".25"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient><filter id="${u}b"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
-<path d="${B}" fill="#fff" fill-opacity=".22"/><g clip-path="url(#${u}c)"><rect y="104" width="200" height="300" fill="url(#${u}l)"/><ellipse cx="100" cy="104" rx="76" ry="4" fill="#fff" opacity=".4"/>${g}<rect width="200" height="400" fill="url(#${u}s)"/><rect x="40" y="130" width="8" height="250" rx="4" fill="#fff" opacity=".5" filter="url(#${u}b)"/></g>
+    return `<svg aria-hidden="true" focusable="false" class="bt small" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${u}h" x1="0" y1="0" x2="1" y2=".45"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".62"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="${u}c"><path d="${B}"/></clipPath><linearGradient id="${u}l" x2="0" y2="1"><stop offset="0" stop-color="${l1}"/><stop offset="1" stop-color="${l2}"/></linearGradient><linearGradient id="${u}s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".12" stop-color="#000" stop-opacity=".06"/><stop offset=".28" stop-color="#fff" stop-opacity=".25"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient><filter id="${u}b"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+<path d="${B}" fill="#fff" fill-opacity=".22"/><g clip-path="url(#${u}c)"><rect y="104" width="200" height="300" fill="url(#${u}l)"/><ellipse cx="100" cy="104" rx="76" ry="4" fill="#fff" opacity=".4"/>${g}<rect width="200" height="400" fill="url(#${u}s)"/><rect x="40" y="130" width="8" height="250" rx="4" fill="#fff" opacity=".5" filter="url(#${u}b)"/><rect class="shine" x="-120" y="0" width="90" height="400" fill="url(#${u}h)"/></g>
 <g transform="translate(100 266)"><circle r="58" fill="#f6d1e2" stroke="#d88ab0" stroke-width="2"/><circle r="50" fill="#fbe6ef"/>
 <text y="-30" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="11.5" fill="#c2185b">LES DÉLICES</text><text y="-16" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="12" fill="#c2185b">DE FA</text>
 <g font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="6.4" fill="#5a1036" text-anchor="middle"><text y="-3">Ngalakh – Thiakry</text><text y="7">Smoothie – Milkshake</text><text y="17">Salade de fruit – Tiramisu</text></g>
@@ -794,6 +811,7 @@ function bottleSVG(id,small){
 <linearGradient id="${u}s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".36"/><stop offset=".1" stop-color="#000" stop-opacity=".08"/><stop offset=".24" stop-color="#fff" stop-opacity=".2"/><stop offset=".36" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".06"/><stop offset=".94" stop-color="#000" stop-opacity=".26"/><stop offset="1" stop-color="#000" stop-opacity=".44"/></linearGradient>
 <linearGradient id="${u}k" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".14" stop-color="#000" stop-opacity=".03"/><stop offset=".3" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
 <linearGradient id="${u}g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#a87a30"/><stop offset=".3" stop-color="#e8c97e"/><stop offset=".55" stop-color="#c79a48"/><stop offset=".8" stop-color="#e3c27a"/><stop offset="1" stop-color="#8f6524"/></linearGradient>
+<linearGradient id="${u}h" x1="0" y1="0" x2="1" y2=".45"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".62"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <filter id="${u}b"><feGaussianBlur stdDeviation="2.4"/></filter><filter id="${u}f"><feGaussianBlur stdDeviation="1"/></filter></defs>
 <path d="${BODY}" fill="#fff" fill-opacity=".22"/>
 <g clip-path="url(#${u}c)"><rect y="${id==="madd"?94:108}" width="200" height="560" fill="url(#${u}l)"/><ellipse cx="100" cy="${id==="madd"?94:108}" rx="80" ry="5" fill="#fff" fill-opacity=".38"/>${g}${ridges}
@@ -808,6 +826,7 @@ ${im}
 <text x="100" y="${lt+74}" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="600" font-size="${ing.length>30?5.4:6.4}" fill="#1d140e">${esc(ing)}</text>
 <g font-family="Manrope,Arial,sans-serif" font-size="6.1" fill="#fff" text-anchor="middle"><text x="100" y="413">Parcelles Assainies Unité 26</text><text x="100" y="424">+221 77 803 01 57</text><text x="100" y="436" font-weight="800" font-style="italic">A Conserver au Frais</text></g>
 <rect x="${xl}" y="${lt-70}" width="${xr-xl}" height="260" fill="url(#${u}k)" clip-path="url(#${u}a)"/></g>
+<rect class="shine" x="-150" y="0" width="110" height="642" fill="url(#${u}h)"/>
 </g>
 <path d="${BODY}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><path d="${BODY}" fill="none" stroke="#000" stroke-opacity=".14" stroke-width=".8"/>
 <path d="M76 58 L124 58 L124 92 L76 92 Z" fill="#fff" fill-opacity=".28" stroke="#000" stroke-opacity=".12"/>
@@ -1005,7 +1024,8 @@ $("saveurs").innerHTML=JUS.map(j=>{const p=j.p,e=etat(p.nom),plain=String(j.titr
   const stock=e.out?`<p class="f-stock">Épuisé aujourd'hui</p>`:(e.left!==null&&e.left<=SEUIL?`<p class="f-stock">Plus que ${e.left} en stock</p>`:"");
   const btns=(p.formats||[]).map(f=>`<button class="f-add" data-add="${esc(key(p.nom,f.nom))}" ${e.out?"disabled":""}><span>+ ${esc(f.nom)} · ${fmt(f.prix)}</span></button>`).join("");
   const big=p.formats?.[0];
-  return `<article class="flavour" data-bg="${esc(j.bouteille)}" data-fond="${esc(j.fond)}" data-encre="${esc(j.encre)}">
+  const lum=(h=>{h=String(h||"").replace("#","");if(h.length!==6)return 1;const v=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255);return .2126*v[0]+.7152*v[1]+.0722*v[2]})(j.fond);
+  return `<article class="flavour${lum<.3?" dark":""}" data-bg="${esc(j.bouteille)}" data-fond="${esc(j.fond)}" data-encre="${esc(j.encre)}">
     <div class="wrap">
       <div><p class="f-num">${esc(j.num)}</p><h2 class="f-name">${rich(j.titre)}</h2></div>
       <figure class="f-bottle" style="--glow:${esc(j.halo)}" aria-label="Bouteilles de ${esc(plain)}, 1 L et 250 mL">
@@ -1186,6 +1206,8 @@ function navColor(){
 const themeIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=THEMES[e.target.dataset.bg];if(!t)return;document.body.style.background=t[0];document.body.style.color=t[1];document.documentElement.style.setProperty("--bgc",t[0]);navColor()}}),{rootMargin:"-45% 0px -45% 0px"});
 document.querySelectorAll("[data-bg]").forEach(s=>themeIO.observe(s));
 new IntersectionObserver(es=>es.forEach(e=>$("fab").classList.toggle("at-carte",e.isIntersecting)),{threshold:.15}).observe($("carte"));
+const fio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");fio.unobserve(e.target)}}),{threshold:.25});
+document.querySelectorAll(".flavour").forEach(el=>reduce?el.classList.add("in"):fio.observe(el));
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(el=>rio.observe(el));
 const pxEls=[...document.querySelectorAll(".px")],bottles=[...document.querySelectorAll(".f-bottle")];
@@ -1194,7 +1216,6 @@ function onScroll(){
   nav.classList.toggle("solid",scrollY>24);navColor();
   if(!reduce){
     pxEls.forEach(el=>{const r=el.parentElement.getBoundingClientRect();el.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-el.dataset.speed}px)`});
-    bottles.forEach(o=>{const r=o.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight,t=o.firstElementChild;t.style.setProperty("--ry",(k*-30)+"deg");t.style.setProperty("--py",(innerWidth>=960?k*-40:0)+"px")});
   }
   ticking=false;
 }
